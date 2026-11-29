@@ -35,6 +35,11 @@ code is [Sparkle](https://sparkle-project.org), which the Mac app uses to update
   <sub>Also coming to the <a href="#mac-app-store">Mac App Store</a> once Apple approves it.</sub>
 </p>
 
+<p align="center">
+  <a href="https://apps.apple.com/app/id6839410553"><b>Get Speakeasy for iPhone on the App Store</b></a><br>
+  <sub>Free · iOS 26 or later</sub>
+</p>
+
 > **Status:** works well every day on an LSX II (firmware 3.1.141) with a KC62 subwoofer.
 > Other W2-platform models should work but are untested. Reports and PRs are welcome.
 >
@@ -48,8 +53,8 @@ playing on one screen, the speaker's EQ and settings a tap away, plus Home Scree
 Control Center controls and Siri. Like the Mac app, it talks straight to the speaker on your
 Wi-Fi network, with no account and nothing in between.
 
-It has been **submitted to the App Store** as *Speakeasy: Hi-Fi Remote*; the link goes here
-once Apple approves it. [Website](https://zalberico.com/speakeasy/) ·
+It's free on the App Store as **[Speakeasy: Hi-Fi Remote](https://apps.apple.com/app/id6839410553)**.
+[Website](https://zalberico.com/speakeasy/) ·
 [Support](https://zalberico.com/speakeasy/support/) ·
 [Privacy](https://zalberico.com/speakeasy/privacy/)
 
@@ -93,9 +98,9 @@ once Apple approves it. [Website](https://zalberico.com/speakeasy/) ·
 
 **Install**
 
-Speakeasy is waiting for App Store review; once it's approved, install it from the App Store.
-Until then, or if you'd rather, you can build it yourself. It needs **Xcode 27.1 or later**,
-and runs on **iOS 26 or later**.
+Get it from the **[App Store](https://apps.apple.com/app/id6839410553)**. It runs on **iOS 26 or later**.
+
+If you'd rather, you can build it yourself, with **Xcode 27.1 or later**:
 
 1. Open `iOS/Remote.xcodeproj` in Xcode.
 2. Create `iOS/Config/Local.xcconfig` (it's gitignored) with your own team and
@@ -344,9 +349,9 @@ even if its IP address changes. The iPhone app keeps a list of the speakers it h
 connected to, and you switch between them from the speaker's name at the top of the remote.
 Its widgets, controls and Siri act on the speaker you picked last.
 
-**Is it on the App Store?** The iPhone app has been submitted as *Speakeasy: Hi-Fi
-Remote* and will be there once Apple approves it. The Mac app has been submitted to the
-Mac App Store under the same listing. In the meantime the Mac releases here are signed with
+**Is it on the App Store?** The iPhone app is, as
+[Speakeasy: Hi-Fi Remote](https://apps.apple.com/app/id6839410553). The Mac app has been submitted to
+the Mac App Store under the same listing. In the meantime the Mac releases here are signed with
 Developer ID, notarized by Apple and keep themselves up to date, which is all macOS needs
 to open them without a warning.
 
