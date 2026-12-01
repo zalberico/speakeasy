@@ -20,7 +20,7 @@ for volume. (Up to version 1.2 the Mac app was called KEF Menu Bar.) There's als
 It talks to the speaker's own local API, the same one KEF Connect uses. Nothing goes
 through KEF's servers. If the speaker is wired to your router, you don't need KEF Connect
 at all, not even for setup or firmware updates (see the [FAQ](#faq)). The only third-party
-code is [Sparkle](https://sparkle-project.org), which the Mac app uses to update itself.
+code is [Sparkle](https://sparkle-project.org), which the Mac download uses to update itself.
 
 <table align="center">
   <tr>
@@ -32,7 +32,7 @@ code is [Sparkle](https://sparkle-project.org), which the Mac app uses to update
 <p align="center">
   <a href="https://github.com/zalberico/speakeasy/releases/latest/download/Speakeasy.zip"><b>⬇ Download Speakeasy for Mac</b></a><br>
   <sub>Free · macOS 14 or later on Apple silicon · <a href="#download">How to install</a></sub><br>
-  <sub>Also coming to the <a href="#mac-app-store">Mac App Store</a> once Apple approves it.</sub>
+  <sub>Or get it from the <a href="https://apps.apple.com/app/id6839410553">Mac App Store</a>, which keeps it up to date for you.</sub>
 </p>
 
 <p align="center">
@@ -173,9 +173,8 @@ This section is for the Mac app. For the iPhone app, see
 
 ### Download
 
-You can download Speakeasy here now, or wait for the [Mac App Store](#mac-app-store)
-version, which is in review: once Apple approves it, you can install it from there instead
-and the App Store keeps it up to date. Both are free and work the same way.
+You can download Speakeasy here, or get it from the [Mac App Store](#mac-app-store), which
+installs it and keeps it up to date for you. Both are free and work the same way.
 
 1. **[Download Speakeasy for Mac](https://github.com/zalberico/speakeasy/releases/latest/download/Speakeasy.zip)**, a zip of about 3 MB. Safari unzips it for
    you; with other browsers, double-click the zip in your Downloads folder.
@@ -217,9 +216,13 @@ speaker is a good idea either way.
 
 ### Mac App Store
 
-Speakeasy for Mac has been submitted to the Mac App Store, on the same listing as the
-iPhone app. It's the same menu bar app, sandboxed, without Sparkle: the App Store keeps
-it up to date. Until it's out, use the download above.
+Speakeasy for Mac is free on the **[Mac App Store](https://apps.apple.com/app/id6839410553)**, as
+*Speakeasy: Hi-Fi Remote*, on the same listing as the iPhone app. It's the same menu bar
+app, sandboxed, without Sparkle: the App Store keeps it up to date.
+
+Use one version or the other, not both. They keep separate settings, so if you switch from
+the download, turn off **Launch at login** in it, quit it and move it to the Trash first,
+then choose your settings again in the App Store version.
 
 ### Build it yourself
 
@@ -349,11 +352,10 @@ even if its IP address changes. The iPhone app keeps a list of the speakers it h
 connected to, and you switch between them from the speaker's name at the top of the remote.
 Its widgets, controls and Siri act on the speaker you picked last.
 
-**Is it on the App Store?** The iPhone app is, as
-[Speakeasy: Hi-Fi Remote](https://apps.apple.com/app/id6839410553). The Mac app has been submitted to
-the Mac App Store under the same listing. In the meantime the Mac releases here are signed with
-Developer ID, notarized by Apple and keep themselves up to date, which is all macOS needs
-to open them without a warning.
+**Is it on the App Store?** Yes, for iPhone and Mac, as
+[Speakeasy: Hi-Fi Remote](https://apps.apple.com/app/id6839410553). The Mac releases here are
+the same app outside the App Store: they're signed with Developer ID, notarized by Apple and
+tell you when there's an update.
 
 ## How it works
 
