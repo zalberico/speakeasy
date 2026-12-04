@@ -117,7 +117,7 @@ public final class DemoSpeakerState: @unchecked Sendable {
         }
         // Speaker settings as an LSX II reports them: ECO standby with the default wake
         // source, startup volume on with one level for all inputs (TV's own level is above
-        // a volume limit of 40), standby light and startup sound on, remote step 3.
+        // a volume limit of 40), standby light and startup sound on, remote step 3, speakers linked wirelessly.
         set(KEFPath.standbyMode, typed: "kefStandbyMode", #""\#(StandbyMode.eco.rawValue)""#)
         set(KEFPath.wakeUpSource, typed: "kefWakeUpSource", #""\#(WakeSource.automatic.rawValue)""#)
         set(KEFPath.autoSwitchToTV, typed: ValueType.bool, "true")
@@ -132,6 +132,7 @@ public final class DemoSpeakerState: @unchecked Sendable {
         set(KEFPath.startupTone, typed: ValueType.bool, "true")
         set(KEFPath.remoteIR, typed: ValueType.bool, "true")
         set(KEFPath.volumeStep, typed: ValueType.i16, "3")
+        set(KEFPath.cableMode, typed: "kefCableMode", #""\#(CableMode.wireless.rawValue)""#)
     }
 
     /// An LSX II profile with one KEF KC62 sub at its defaults, desk mode on: the shape a

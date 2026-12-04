@@ -2,7 +2,8 @@ import Foundation
 
 // The speaker's own settings that KEF Connect exposes on its settings screens:
 // name, auto-standby and wake source, startup volume, standby light, startup tone,
-// the IR remote and its volume step, and switching to TV when the TV turns on.
+// the IR remote and its volume step, switching to TV when the TV turns on, and how the
+// two speakers are linked (Cable Mode).
 // All are plain values under `settings:/`, written with `setData` like the volume.
 
 /// `settings:/kef/host/standbyMode`. KEF Connect calls the 20-minute mode "ECO".
@@ -71,6 +72,16 @@ public enum WakeSource: String, Sendable, CaseIterable, Identifiable {
     }
 }
 
+/// `settings:/kef/host/cableMode` (`kefCableMode`): how the primary speaker reaches the
+/// other one. Wireless by default; wired once the inter-speaker cable is plugged in and
+/// Cable Mode is turned on (KEF Connect's "Cable Mode"), for 24-bit/96 kHz and a steadier link.
+public enum CableMode: String, Sendable, CaseIterable, Identifiable {
+    case wireless
+    case wired
+
+    public var id: String { rawValue }
+}
+
 /// A snapshot of the speaker settings. A field is `nil` when this speaker doesn't report it.
 public struct SpeakerSettings: Sendable, Equatable {
     public var standbyMode: StandbyMode?
@@ -92,6 +103,9 @@ public struct SpeakerSettings: Sendable, Equatable {
     public var remoteVolumeStep: Int?
     /// Switch to the TV input when the TV turns on.
     public var autoSwitchToTV: Bool?
+    /// The speaker's `cableMode` value as read (kept even if this app doesn't know it).
+    public var cableModeRaw: String?
+    public var cableMode: CableMode? { cableModeRaw.flatMap(CableMode.init(rawValue:)) }
 
     public init() {}
 
@@ -99,7 +113,7 @@ public struct SpeakerSettings: Sendable, Equatable {
     public var isEmpty: Bool {
         standbyMode == nil && wakeSourceRaw == nil && startupVolumeEnabled == nil && startupVolumePerInput == nil
             && startupVolume == nil && startupVolumes.isEmpty && standbyLight == nil && startupTone == nil
-            && remoteEnabled == nil && remoteVolumeStep == nil && autoSwitchToTV == nil
+            && remoteEnabled == nil && remoteVolumeStep == nil && autoSwitchToTV == nil && cableModeRaw == nil
     }
 
     /// The startup volume setting of each input, by path.
@@ -128,6 +142,7 @@ extension KEFPath {
     public static let startupTone = "settings:/kef/host/startupTone"
     public static let remoteIR = "settings:/kef/host/remote/remoteIR"
     public static let autoSwitchToTV = "settings:/kef/host/autoSwitchToHDMI"
+    public static let cableMode = "settings:/kef/host/cableMode"
     /// KEF Connect's action for setting a startup volume; the `defaultVolume*` settings above
     /// are where it is read back.
     public static let startupVolumeSet = "hostlink:defaultVolume/set"
@@ -146,6 +161,7 @@ extension KEFClient {
         async let remote = try? getValue(KEFPath.remoteIR).bool
         async let step = try? getValue(KEFPath.volumeStep).int
         async let autoTV = try? getValue(KEFPath.autoSwitchToTV).bool
+        async let cable = try? getValue(KEFPath.cableMode).string
         let perSource = await withTaskGroup(of: (Source, Int?).self) { group in
             for source in inputs {
                 guard let path = SpeakerSettings.startupVolumePath(source) else { continue }
@@ -168,6 +184,7 @@ extension KEFClient {
         settings.remoteEnabled = await remote ?? nil
         settings.remoteVolumeStep = await step ?? nil
         settings.autoSwitchToTV = await autoTV ?? nil
+        settings.cableModeRaw = await cable ?? nil
         return settings
     }
 
@@ -245,6 +262,17 @@ extension KEFClient {
 
     public func setAutoSwitchToTV(_ on: Bool) async throws {
         try await setValue(KEFPath.autoSwitchToTV, type: ValueType.bool, .bool(on))
+    }
+
+    /// Switch how the two speakers are linked, then read it back: throws if the speaker didn't
+    /// keep `mode`. Wired needs the inter-speaker cable; without it the other speaker goes quiet
+    /// until this is set back to wireless.
+    public func setCableMode(_ mode: CableMode) async throws {
+        try await setValue(KEFPath.cableMode, type: "kefCableMode", .string(mode.rawValue))
+        let stored = try await getValue(KEFPath.cableMode).string
+        guard stored == mode.rawValue else {
+            throw KEFError.invalidResponse("the speaker kept cable mode \(stored ?? "?") instead of \(mode.rawValue)")
+        }
     }
 }
 

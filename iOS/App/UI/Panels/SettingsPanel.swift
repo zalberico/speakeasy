@@ -447,6 +447,13 @@ private struct LightsAndRemoteCards: View {
                 }
             }
         }
+        if let mode = settings.cableMode {
+            CardSection(header: "Speaker link", footer: CableMode.caption) {
+                SettingToggle(title: "Cable mode", isOn: mode == .wired) { on in
+                    model.setCableMode(on ? .wired : .wireless)
+                }
+            }
+        }
     }
 }
 

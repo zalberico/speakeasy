@@ -27,6 +27,7 @@ struct SpeakerSettingsTab: View {
                 startupVolumeSection(settings)
                 volumeLimitSection
                 lightsAndRemoteSection(settings)
+                speakerLinkSection(settings)
             } else if model.isOnline && model.speakerSettingsFailed {
                 Section {
                     HStack {
@@ -194,6 +195,16 @@ struct SpeakerSettingsTab: View {
                     .font(.caption).foregroundStyle(.secondary)
             }
         }
+        }
+    }
+
+    @ViewBuilder
+    private func speakerLinkSection(_ settings: SpeakerSettings) -> some View {
+        if let mode = settings.cableMode {
+            Section("Speaker link") {
+                Toggle("Cable mode", isOn: Binding(get: { mode == .wired }, set: { model.setCableMode($0 ? .wired : .wireless) }))
+                Text(CableMode.caption).font(.caption).foregroundStyle(.secondary)
+            }
         }
     }
 

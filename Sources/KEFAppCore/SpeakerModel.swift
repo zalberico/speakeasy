@@ -1099,6 +1099,11 @@ public final class SpeakerModel {
         changeSettings({ $0.remoteVolumeStep = step }, write: { try await $0.setRemoteVolumeStep(step) })
     }
 
+    /// Link the two speakers by the inter-speaker cable (`.wired`) or wirelessly.
+    public func setCableMode(_ mode: CableMode) {
+        changeSettings({ $0.cableModeRaw = mode.rawValue }, write: { try await $0.setCableMode(mode) })
+    }
+
     // MARK: Subwoofer preset
 
     /// Sub model presets are offered where KEF Connect's tables are known to apply.

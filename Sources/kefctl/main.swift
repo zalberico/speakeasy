@@ -14,6 +14,7 @@ let usage = """
                          control pause|next|previous | eq | eq-set <key> <value>
                          maxvol [n] | limit [on|off] | watch [seconds] | firmware [check]
                          name [new name] | settings | startupvol [level [input]]
+                         cable [wired|wireless]
     """
 
 func fail(_ message: String) -> Never {
@@ -163,6 +164,15 @@ do {
         print("standby light:   \(show(s.standbyLight))")
         print("startup sound:   \(show(s.startupTone))")
         print("remote:          \(show(s.remoteEnabled)) (volume step \(show(s.remoteVolumeStep)))")
+        print("cable mode:      \(show(s.cableModeRaw))")
+
+    case "cable":
+        // cable [wired|wireless]: how the two speakers are linked (wired needs the cable).
+        if let text = rest.first {
+            guard let mode = CableMode(rawValue: text) else { fail("cable mode must be wired or wireless") }
+            try await client.setCableMode(mode)
+        }
+        print(try await client.getValue(KEFPath.cableMode).string ?? "-")
 
     case "startupvol":
         // startupvol [level [input]]: the level the speaker returns to after standby

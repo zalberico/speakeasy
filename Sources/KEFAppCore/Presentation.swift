@@ -72,6 +72,11 @@ extension WakeSource {
     }
 }
 
+extension CableMode {
+    /// The note under the Cable mode switch.
+    public static let caption = "Links the two speakers through KEF's inter-speaker cable instead of wirelessly, for 24-bit/96 kHz and a steadier connection. Plug in the cable first: without it, the other speaker goes quiet until Cable mode is turned off."
+}
+
 /// Makes sure the speaker at an address is the chosen one (DHCP can hand its old IP to
 /// another KEF speaker). Speaker IDs are MAC addresses.
 public enum SpeakerIdentity {
