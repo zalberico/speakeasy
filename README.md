@@ -84,7 +84,8 @@ It's free on the App Store as **[Speakeasy: Hi-Fi Remote](https://apps.apple.com
 - **Sound:** the same EQ as the Mac app: treble, bass extension, desk and wall mode,
   balance, phase correction, and the subwoofer section with KEF's sub presets
 - **Settings:** the speaker's name, standby and wake, startup volume, volume limit, lights,
-  the remote, and firmware (check, and install after you confirm)
+  the remote, Cable mode for the inter-speaker cable, and firmware (check, and install after
+  you confirm)
 - **Widgets and controls:** a small and a medium Home Screen widget (the medium one has
   volume buttons), Lock Screen widgets, and three controls (power, mute, input) for Control Center, the
   Lock Screen or the Action button
@@ -138,7 +139,8 @@ your local network.
   gain, crossover and high-pass, or restore them after tweaking
 - **Speaker settings:** name, auto standby (ECO, 30, 60 minutes, never), wake source,
   switch to TV when it turns on, startup volume (one level or per input), volume limit,
-  standby light, startup sound, remote on/off and volume step
+  standby light, startup sound, remote on/off and volume step, and Cable mode (the speakers
+  linked by KEF's inter-speaker cable instead of wirelessly)
 - **Firmware updates:** see the installed version, check for updates on demand, and
   install one after a confirmation. The panel tells you when an update is available.
 - **App settings:** Bonjour discovery or a fixed IP address, shortcut volume step and
@@ -304,7 +306,8 @@ $K 192.0.2.20 control pause      # pause | next | previous
 $K 192.0.2.20 eq                 # current input's EQ profile and allowed ranges
 $K 192.0.2.20 eq-set trebleAmount -1
 $K 192.0.2.20 watch 60           # print live events for 60 s (default 30)
-$K 192.0.2.20 settings           # standby, wake source, startup volume, lights, remote
+$K 192.0.2.20 settings           # standby, wake source, startup volume, lights, remote, cable mode
+$K 192.0.2.20 cable wired        # link the speakers by cable (wireless to switch back)
 $K 192.0.2.20 name "Desk"        # rename the speaker
 $K 192.0.2.20 firmware           # installed version and update status
 $K 192.0.2.20 firmware check     # ask the speaker to look for an update (installing is app-only)
@@ -317,7 +320,8 @@ work for me anyway. A speaker plugged into your router with an Ethernet cable jo
 network by itself, with no setup in KEF Connect, and Speakeasy finds it (tested on an LSX
 II). KEF Connect is only needed to put a speaker on Wi-Fi without a cable, for other
 network changes such as pairing, and for its streaming-service browsing. Everything on KEF
-Connect's settings screens that a desktop speaker needs is under **Settings › Speaker** on
+Connect's settings screens that a desktop speaker needs, Cable Mode for the inter-speaker
+cable included, is under **Settings › Speaker** on
 the Mac and **Settings** on the iPhone, and firmware updates are there too: **Check Now**
 asks the speaker to look for one, and **Update…** installs it after you confirm. The
 speaker then restarts and is unreachable for a few minutes. It also checks by itself every
@@ -383,7 +387,7 @@ What we found on the LSX II on firmware 3.1.141:
   with plain text.
 - Speaker settings are plain values under `settings:/kef/host/` (`standbyMode`,
   `wakeUpSource`, `standbyDefaultVol`, `defaultVolumeGlobal`, `disableFrontStandbyLED`,
-  `startupTone`, `remote/remoteIR`, `volumeStep`…). A per-input startup volume goes
+  `startupTone`, `remote/remoteIR`, `volumeStep`, `cableMode` (`wireless` or `wired`)…). A per-input startup volume goes
   through KEF Connect's `hostlink:defaultVolume/set` action instead. The same action with
   no input is accepted but changes nothing, so the all-inputs level is written directly.
   The app reads each startup level back after writing it. Picking a sub model in KEF Connect

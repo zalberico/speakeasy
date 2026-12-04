@@ -276,6 +276,7 @@ struct TransportTests {
             "startupTone": #"{"type":"bool_","bool_":false}"#,
             "remoteIR": #"{"type":"bool_","bool_":true}"#,
             "volumeStep": #"{"type":"i16_","i16_":2}"#,
+            "cableMode": #"{"type":"kefCableMode","kefCableMode":"wireless"}"#,
         ]
         let usbStartup = Locked(25)  // what the fake speaker stores for defaultVolumeUSB
         StubProtocol.install { seen in
@@ -304,6 +305,7 @@ struct TransportTests {
         #expect(settings.standbyLight == false)  // stored as disableFrontStandbyLED = true
         #expect(settings.startupTone == false && settings.remoteEnabled == true && settings.remoteVolumeStep == 2)
         #expect(settings.autoSwitchToTV == nil)  // missing on this "speaker"
+        #expect(settings.cableMode == .wireless)
 
         try await client.setStandbyMode(.sixtyMinutes)
         try await client.setStandbyLight(true)
@@ -318,6 +320,28 @@ struct TransportTests {
             #"{"path":"settings:/kef/host/volumeStep","role":"value","value":{"type":"i16_","i16_":3}}"#,
             #"{"path":"settings:/deviceName","role":"value","value":{"type":"string_","string_":"Desk"}}"#,
         ])
+    }
+
+    /// Cable mode is written with its own type and read back: a speaker that keeps the old
+    /// mode is an error, so the app never shows a link the speaker isn't using.
+    @Test func cableModeIsWrittenAndReadBack() async throws {
+        let stored = Locked("wireless")
+        StubProtocol.install { seen in
+            if Self.isAddUser(seen) { return (200, "") }
+            if seen.method == "POST" {
+                let body = try JSON(parsing: String(decoding: seen.body ?? Data(), as: UTF8.self))
+                if let mode = body["value"]?["kefCableMode"]?.string, mode == "wired" { stored.withLock { $0 = mode } }
+                return (200, "{}")
+            }
+            return (200, "[{\"type\":\"kefCableMode\",\"kefCableMode\":\"\(stored.withLock { $0 })\"}]")
+        }
+        let client = makeClient(.https)
+        try await client.setCableMode(.wired)
+        let post = try #require(StubProtocol.seen.first { $0.method == "POST" && !Self.isAddUser($0) })
+        #expect(String(decoding: post.body!, as: UTF8.self) == #"{"path":"settings:/kef/host/cableMode","role":"value","value":{"type":"kefCableMode","kefCableMode":"wired"}}"#)
+        #expect(Self.verify(post))
+        // This fake speaker ignores "wireless": the write must fail, not pass silently.
+        await #expect(throws: KEFError.self) { try await client.setCableMode(.wireless) }
     }
 
     /// A speaker that doesn't store the startup volume is an error, never a silent success.
