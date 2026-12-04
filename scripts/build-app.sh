@@ -24,9 +24,11 @@ fi
 
 rm -rf "$APP"
 mkdir -p "$APP/Contents/MacOS" "$APP/Contents/Resources" "$APP/Contents/Frameworks"
-cp "$BIN" "$APP/Contents/MacOS/KEFMenuBar"
+# The executable is named after the app: macOS shows its name in some prompts, such as the
+# Local Network one. (The SwiftPM product keeps its old name, KEFMenuBar.)
+cp "$BIN" "$APP/Contents/MacOS/$APP_NAME"
 # SwiftPM links Sparkle with @rpath but only adds @loader_path; the framework lives in Frameworks.
-install_name_tool -add_rpath @executable_path/../Frameworks "$APP/Contents/MacOS/KEFMenuBar"
+install_name_tool -add_rpath @executable_path/../Frameworks "$APP/Contents/MacOS/$APP_NAME"
 
 # Embed Sparkle.framework (auto-updates). The app isn't sandboxed, so Sparkle's XPC services
 # are unused and dropped, along with headers; the binaries are thinned to arm64 like the app.
@@ -75,7 +77,9 @@ if [[ "${1:-}" == "--install" ]]; then
     OLD="$HOME/Applications/KEF Menu Bar.app"
     [[ ! -e "$DEST" && -d "$OLD" ]] && DEST="$OLD"
     mkdir -p "$HOME/Applications"
-    pkill -x KEFMenuBar 2>/dev/null && sleep 0.5 || true
+    # Quit only the copy being replaced (up to 1.4.0 its executable was KEFMenuBar), not the
+    # Mac App Store version, which runs as "Speakeasy" too.
+    pkill -f "^$DEST/Contents/MacOS/" 2>/dev/null && sleep 0.5 || true
     rm -rf "$DEST"
     ditto "$APP" "$DEST"
     open "$DEST"
